@@ -1,0 +1,7 @@
+env
+*.log
+.DS_Store
+__pycache__/
+
+# Exclude third-party datasets
+data/*.csv

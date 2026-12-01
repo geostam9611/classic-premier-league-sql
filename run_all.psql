@@ -1,0 +1,7 @@
+\set ON_ERROR_STOP on
+\ir database/01_create_tables.sql
+\ir database/02_seed_data.sql
+\copy match_staging (match_date, home_team, away_team, home_goals, away_goals) FROM 'data/season_2002_03_matches.csv' WITH (FORMAT csv, HEADER true)
+\ir data_quality/01_staging_validation.sql
+\ir database/03_load_matches.sql
+\ir data_quality/02_matches_validation.sql
